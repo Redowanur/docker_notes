@@ -1,5 +1,8 @@
 # docker compose up -d --build   → http://<server-ip>:8472
 # (another port: HOST_PORT=9000 docker compose up -d --build)
+# format 2.4 works with both the old `docker-compose` (v1) and `docker compose` (v2)
+version: "2.4"
+
 services:
   notes:
     build: .
@@ -15,9 +18,8 @@ services:
     cap_drop: [ALL]
     security_opt:
       - no-new-privileges:true
-    deploy:
-      resources:
-        limits: { cpus: "0.50", memory: 64M }
+    cpus: 0.5
+    mem_limit: 64m
     logging:
       driver: json-file
       options: { max-size: "10m", max-file: "3" }

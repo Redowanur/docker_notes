@@ -1,5 +1,3 @@
-# syntax=docker/dockerfile:1
-#
 # Docker Course Notes: React + Tailwind + shadcn/ui site, built from the markdown notes.
 #
 #   docker build -t docker-notes .
@@ -13,7 +11,8 @@ WORKDIR /app/web
 
 # Dependencies first: this layer stays cached until package*.json change (chapter 060)
 COPY web/package.json web/package-lock.json ./
-RUN --mount=type=cache,target=/root/.npm npm ci --no-audit --no-fund
+# (no BuildKit-only features, so the legacy builder used by old docker-compose v1 works too)
+RUN npm ci --no-audit --no-fund && npm cache clean --force
 
 # The notes (content) and the app source
 COPY docker-*.md /app/
