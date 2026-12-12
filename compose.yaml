@@ -1,10 +1,12 @@
-# docker compose up -d --build   → http://localhost:8080
+# docker compose up -d --build   → http://<server-ip>:8472
+# (another port: HOST_PORT=9000 docker compose up -d --build)
 services:
   notes:
     build: .
     image: docker-course-notes:latest
     ports:
-      - "8080:8080"
+      # host port 8472 (all interfaces) → nginx inside the container on 8080
+      - "${HOST_PORT:-8472}:8080"
     restart: unless-stopped
     # hardening from chapter 065: read-only root fs, no capabilities, no privilege escalation
     read_only: true

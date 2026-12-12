@@ -7,7 +7,7 @@ Edit a note, rebuild, and the site updates.
 ## Run with Docker (from the project root)
 
 ```bash
-docker compose up -d --build     # → http://localhost:8080
+docker compose up -d --build     # → http://<server-ip>:8472  (set HOST_PORT to change it)
 docker compose down
 ```
 

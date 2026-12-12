@@ -53,7 +53,7 @@ youtube_notes/
 ## How to build and run
 ```bash
 # website (Docker)
-docker compose up -d --build          # http://localhost:8080 (a container may still be running from last session)
+docker compose up -d --build          # http://<server-ip>:8472 (HOST_PORT overrides; container listens on 8080)
 docker compose down
 
 # website (dev)

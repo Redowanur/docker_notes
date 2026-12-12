@@ -10,7 +10,7 @@ English notes for the **Go With Habib** Docker course on YouTube (in Bangla). Th
 ## Run the website
 
 ```bash
-docker compose up -d --build   # → http://localhost:8080
+docker compose up -d --build   # → http://<server-ip>:8472
 ```
 
 Or for development: `cd web && npm install && npm run dev`.
