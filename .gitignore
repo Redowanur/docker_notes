@@ -1,0 +1,11 @@
+# local caches / build output
+.vid2context/
+web/node_modules/
+web/dist/
+web/.vite/
+*.log
+.env
+.env.*
+.DS_Store
+.vscode/
+.idea/

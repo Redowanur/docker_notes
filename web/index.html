@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Docker course notes, from fundamentals to advanced: Linux, networking from the ground up, container internals, Docker networking and storage, Compose, security and production." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐳</text></svg>" />
+    <title>Docker Course Notes</title>
+    <script>
+      // Apply the saved (or OS) theme before first paint, so there is no flash.
+      ;(function () {
+        try {
+          var t = localStorage.getItem("docker-notes-theme")
+          if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+          if (t === "dark") document.documentElement.classList.add("dark")
+          document.documentElement.style.colorScheme = t
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>This site needs JavaScript. The plain HTML version is docker-course-notes.html.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

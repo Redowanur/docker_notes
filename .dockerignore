@@ -1,0 +1,9 @@
+# Allow-list: send only what the image build needs (smaller context, no secrets)
+*
+!docker-*.md
+!web/
+web/node_modules
+web/dist
+web/.vite
+web/*.log
+web/.env*
